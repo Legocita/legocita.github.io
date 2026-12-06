@@ -501,6 +501,17 @@ body{background:#fbf7ef!important}
 .product-image img,.listing-photo img,.mini-card img,.split-media img,.hero-media img{transform:none!important;transition:none!important}
 </style>
 <style>.purchase-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.purchase-actions .button{margin:0!important;white-space:normal;text-align:center}@media(max-width:600px){.purchase-actions{flex-direction:column;align-items:stretch}}</style>
+  <style>
+    .studio-feature { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(1.2rem, 4vw, 3.25rem); align-items: center; }
+    .studio-feature-copy { min-width: 0; }
+    .studio-feature-copy h2 { margin: .28em 0 .35em; }
+    .studio-feature-copy .studio-runtime { font-size: .9rem; margin: .8rem 0 0; }
+    .studio-feature-player { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 512 / 910; object-fit: contain; border: 1px solid #c2a97d; border-radius: 14px; background: #f5efdf; }
+    @media (max-width: 700px) {
+      .studio-feature { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; max-width: 420px; }
+      .studio-feature-player { justify-self: center; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -523,6 +534,7 @@ body{background:#fbf7ef!important}
         <a href="#events">Events</a>
         <a href="#sewing">Sewing &amp; Fabric</a>
         <a href="#about">About</a>
+        <a href="#from-the-studio">From the Studio</a>
         <a href="#inquiry">Contact</a>
         <a href="#espanol" id="languageToggle">Hablo Español</a>
       </nav>
@@ -853,6 +865,22 @@ body{background:#fbf7ef!important}
       </div>
     </section>
 
+    <section class="section hash-page" id="from-the-studio" aria-labelledby="studio-title">
+      <div class="studio-feature">
+        <div class="studio-feature-copy">
+          <p class="eyebrow">FROM THE STUDIO</p>
+          <h2 id="studio-title">From wire to earrings</h2>
+          <p>Watch me shape the wire, wrap the beads, and finish a pair in shades of blue.</p>
+          <p class="studio-runtime">22 seconds. Soft music, no speech.</p>
+        </div>
+        <video class="studio-feature-player" id="studio-earrings-video" aria-labelledby="studio-title"
+          controls playsinline preload="none" width="512" height="910" poster="assets/studio-shades-of-blue.jpg">
+          <source src="assets/studio-shades-of-blue.mp4" type="video/mp4">
+          <a href="assets/studio-shades-of-blue.mp4">Watch the earring video</a>
+        </video>
+      </div>
+    </section>
+
     <section class="section inquiry-section hash-page" id="inquiry">
       <div class="inquiry-card">
         <div>
@@ -958,6 +986,12 @@ body{background:#fbf7ef!important}
     }
 
     const translations = {
+      'From the Studio':'Desde el taller',
+      'FROM THE STUDIO':'DESDE EL TALLER',
+      'From wire to earrings':'De alambre a aretes',
+      'Watch me shape the wire, wrap the beads, and finish a pair in shades of blue.':'Mira cómo le doy forma al alambre, envuelvo las cuentas y termino un par de aretes en tonos azules.',
+      '22 seconds. Soft music, no speech.':'22 segundos. Música suave, sin diálogo.',
+      'Watch the earring video':'Ver el video de los aretes',
       'WIRE-WRAPPED COLLECTION':'COLECCIÓN DE ALAMBRE ARTESANAL',
       'Earth & Elegance':'Tierra y Elegancia',
       'Nature-inspired colors, thoughtfully wrapped by hand.':'Colores inspirados en la naturaleza, trabajados a mano con cuidado.',
@@ -1303,11 +1337,15 @@ body{background:#fbf7ef!important}
     }
 
 
-    const pageIds = new Set(['jewelry','tiny-treasures','3d-printed-treasures','healing-hands','collections','custom','events','sewing','about','inquiry']);
+    const pageIds = new Set(['jewelry','tiny-treasures','3d-printed-treasures','healing-hands','collections','custom','events','sewing','about','from-the-studio','inquiry']);
 
     function showHashPage() {
       let id = (window.location.hash || '#jewelry').slice(1);
       if (!pageIds.has(id)) id = 'jewelry';
+      if (id !== 'from-the-studio') {
+        const studioVideo = document.getElementById('studio-earrings-video');
+        if (studioVideo && !studioVideo.paused) studioVideo.pause();
+      }
 
       document.querySelectorAll('main section.hash-page').forEach(section => {
         section.classList.toggle('active-page', section.id === id);
