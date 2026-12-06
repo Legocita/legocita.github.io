@@ -502,14 +502,16 @@ body{background:#fbf7ef!important}
 </style>
 <style>.purchase-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.purchase-actions .button{margin:0!important;white-space:normal;text-align:center}@media(max-width:600px){.purchase-actions{flex-direction:column;align-items:stretch}}</style>
   <style>
+    #from-the-studio { scroll-margin-top: 120px; }
     .studio-feature { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: clamp(1.2rem, 4vw, 3.25rem); align-items: center; }
     .studio-feature-copy { min-width: 0; }
     .studio-feature-copy h2 { margin: .28em 0 .35em; }
     .studio-feature-copy .studio-runtime { font-size: .9rem; margin: .8rem 0 0; }
     .studio-feature-player { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 512 / 910; object-fit: contain; border: 1px solid #c2a97d; border-radius: 14px; background: #f5efdf; }
     @media (max-width: 700px) {
+      #from-the-studio { padding-top: 42px !important; }
       .studio-feature { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; max-width: 420px; }
-      .studio-feature-player { justify-self: center; }
+      .studio-feature-player { justify-self: center; max-width: 280px; }
     }
   </style>
 </head>
